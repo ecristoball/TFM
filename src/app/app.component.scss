@@ -1,0 +1,25 @@
+.container {
+  display: flex;
+  gap: 20px;
+}
+
+.left, .right {
+  width: 250px;
+  min-height: 300px;
+  border: 2px dashed #ccc;
+  padding: 10px;
+  background: #f9f9f9;
+}
+
+.item {
+  margin-bottom: 8px;
+  padding: 6px;
+  border-radius: 4px;
+  background: #e0e0e0;
+  cursor: grab;
+}
+.item.blocked {
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}

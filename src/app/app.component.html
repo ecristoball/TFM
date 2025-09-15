@@ -1,0 +1,48 @@
+
+<main class="main">
+ <!-- app.component.html -->
+<div class="container" style="display:flex; gap: 20px;">
+  <div cdkDropList
+       id="leftList"
+       [cdkDropListData]="available"
+       [cdkDropListConnectedTo]="['rightList']"
+       (cdkDropListDropped)="drop($event)"
+       style="border: 1px solid gray; padding: 10px; width: 200px;">
+    <div *ngFor="let compItem of available"
+         class="item"
+         cdkDrag
+         [cdkDragDisabled]="compItem.blocked"
+         [class.blocked]="compItem.blocked"
+         style="margin-bottom: 5px; cursor: move;">
+      {{ compItem.comp.name }}
+    </div>
+  </div>
+
+  <div cdkDropList
+       id="rightList"
+       [cdkDropListData]="selected"
+       [cdkDropListConnectedTo]="['leftList']"
+       (cdkDropListDropped)="drop($event)"
+       style="border: 1px solid gray; padding: 10px; width: 200px; min-height: 100px;">
+    <div *ngFor="let comp of selected" class="item" cdkDrag style="margin-bottom: 5px; cursor: move;">
+      
+      <ng-container *ngComponentOutlet="comp"></ng-container>{{ comp.name }}
+    </div>
+  </div>
+</div>
+
+<button (click)="jsonResult = getFlowJSON()">Mostrar JSON</button>
+
+<pre>{{ jsonResult | json }}</pre>
+</main>
+
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+
+<router-outlet />
